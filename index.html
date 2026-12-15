@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supplier Desk | Fabrizio Lucci</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f6f6;color:#132e36}main,header>div{max-width:1140px;padding:0 4%;margin:auto}header{background:#102e35;color:white}header>div,.row,nav,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding-block:19px}.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}header small{color:#d6e8e7}small,.label,button{font-size:14px}.label{font-weight:650;color:#326467}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.6px;line-height:1.15;margin:32px 0 8px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px}p,small{color:#455f65}nav{justify-content:start;border-bottom:1px solid #cddcdd;margin:18px 0 22px;gap:22px}button{background:white;color:#1c4349;font-weight:600;border:1px solid #bdcece;border-radius:8px;padding:10px 15px;cursor:pointer}button:hover{background:#e3f5f0}button:focus-visible,a:focus-visible,textarea:focus{outline:3px solid #e4a540;outline-offset:2px}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 0}nav .active{border-color:#007567;color:#006457}.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px}article{background:white;padding:24px;border-radius:14px;border:1px solid #dae4e4;box-shadow:0 4px 10px #15323e04;min-width:0}.cases{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.cases button{font-size:14px;padding:8px 11px}.cases .active{background:#143a42;color:white;border-color:#143a42}.tag{background:#e0f4ed;color:#106457;border-radius:20px;padding:5px 12px;font-size:14px;font-weight:650}.quote{font-size:18px;line-height:1.6;margin:12px 0 20px;white-space:pre-line}.note{padding:16px;background:#eef6f6;border-radius:9px;margin:16px 0}.note p:last-child{margin:0}a{color:#076a65;text-underline-offset:3px}textarea{font:inherit;width:100%;min-height:210px;border:1px solid #aac4c4;border-radius:9px;resize:vertical;padding:14px;margin:7px 0 10px;color:inherit}button.primary{background:#006e61;color:white;border:1px solid #006e61}button.primary:hover{background:#005145}.buttons{justify-content:start}.link{color:#00665f;border:none;padding:7px 0;text-decoration:underline}footer{margin:26px 0 40px}#status{color:#046957;font-weight:600;margin-top:10px}section[hidden]{display:none}.story{max-width:850px}.story p{margin-bottom:18px}.metrics{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px}.metrics b{font-size:30px;display:block}details{border-top:1px solid #d1dfdf;padding:14px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.muted{font-size:14px}.pre{white-space:pre-line}button:disabled{opacity:.5;cursor:default}
+@media(max-width:760px){.grid{grid-template-columns:1fr}article{padding:18px}header>div{gap:5px}nav{gap:14px}nav button{font-size:14px}textarea{min-height:270px}.quote{font-size:16px}}
+</style></head>
+<body><header><div><div class="logo"><svg width="31" height="32" viewBox="0 0 32 32" fill="none" stroke="#77dec1" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 2 30 9v14l-14 7L2 23V9Z M2 9l14 7 14-7M16 16v14M9 5.5l14 7v6"/></svg>Supplier Desk</div><small>Designed and built by <strong>Fabrizio Lucci</strong></small></div></header>
+<main><h1>Packaging support</h1><p>Step into the reviewer’s role. Check a supplier’s message, edit the draft and decide what happens next.</p>
+<nav><button data-panel="desk" class="active">Review desk</button><button data-panel="story">Before &amp; after</button><button data-panel="signals">Product signals</button></nav>
+<section id="desk"><div class="cases" id="cases"></div><div class="grid"><article><div class="row"><span class="label" id="ticketId"></span><small>Fictional supplier</small></div><div class="quote" id="message"></div>
+<div class="note"><h3>What we know</h3><p id="facts"></p></div><a target="_blank" rel="noopener noreferrer" id="source">Read Phantm’s public guidance</a><div><button class="link" id="compare">Why I changed the first reply</button></div></article>
+<article><div class="row"><h2>Review the reply</h2><span class="tag" id="route"></span></div><label for="reply" class="label">Editable draft · Prepared example</label><textarea id="reply" maxlength="1200"></textarea><div class="buttons"><button class="primary" id="approve">Approve draft</button><button id="reject">Reject</button><button id="restore">Restore draft</button></div><div role="status" id="status"></div><small>Nothing is sent. One decision per case. You can revise it.</small></article></div></section>
+<section id="story" hidden><article class="story"><h2>What the 75% reply missed</h2><p>I tested the assistant with a supplier who had spent nearly an hour entering data. The first AI draft asked for useful information, but it asked the supplier to identify the very step they couldn’t find.</p>
+<h3>Before · First live AI draft</h3><div class="note" id="before"></div>
+<h3>After · Example of the revised local safeguard</h3><div class="note pre" id="after"></div>
+<p>In a busy restaurant, I’ve learned that when someone has already waited, it matters that they know you heard them. Here, acknowledging the time spent is only half the job. Giving them a question they can answer makes it easier to move forward.</p>
+<p>I removed complete sample replies from the model instructions and kept the evidence. I asked for a specific acknowledgement when frustration is explicit, plus an alternative when the missing step is unclear. I added a local check for generic replies in this scenario. A neutral question still gets a direct answer.</p>
+<p>I’d measure whether the next message contains enough information to investigate, how often staff edit the draft and whether the supplier needs to ask again. These are proposed measures.</p>
+<button class="primary" id="try">Review this case</button></article></section>
+<section id="signals" hidden><article><div class="row"><h2>Session decisions</h2><button id="reset">Reset session</button></div><div id="metrics" class="metrics"></div><div id="pattern" class="note"></div><div id="history"></div></article></section>
+<footer><small>Independent portfolio project by Fabrizio Lucci · Inspired by public Phantm material · No affiliation<br>Browser simulation with prepared replies and fictional tickets. Edits stay in this tab until refresh. The Python version supports live OpenAI drafting with your own key.</small></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const article='https://www.phantm.com/blog/when-complete-packaging-data-looks-incomplete'
+const layer='An absent layer and missing information can look alike. Phantm has already described this issue. The option may vary by account.'
+const data=[
+['Stuck at 75%',"Hi team, I'm getting a bit frustrated. I've spent nearly an hour filling out the packaging information for our products and the progress bar is still showing 75%. I have no idea what I'm missing. Can someone please help me?",'Clarify','The percentage alone cannot identify the missing step. Ask for one product code and give the supplier another way to describe where they stopped.',"I’m sorry you’re still seeing 75% after nearly an hour of work. That sounds frustrating.\n\nCould you share one affected product code (SKU) and any step marked as pending? If no step is flagged, just tell us which one you completed last."],
+['Direct packing','Our bottles go straight into the shipping carton. There’s no inner box, but the record still shows as incomplete. What should I do?','Guide',layer,'If there’s no secondary packaging between the bottle and carton, look for “No items / not applicable” at the secondary packaging step and confirm it if available.\n\nIf the option is missing or the record stays incomplete, could you share the product code and pending step?'],
+['Already tried','I confirmed “not applicable” for the secondary layer yesterday. The same product still shows 75%.','Escalate','The supplier has tried the documented step. The public article cannot diagnose this individual record.','Thanks for confirming what you’ve already tried. Could you share the product code and any remaining message, leaving out personal details? A support specialist will need to check what is still pending.'],
+['No secondary layer','Our jars go directly into shipping cartons. There is no secondary packaging. How do we complete that section?','Guide',layer,'For jars packed directly into the shipping carton with no secondary packaging, select “No items / not applicable” if available and confirm that layer. If it’s missing, please share the product code and step shown.'],
+['Save progress','Can I finish the rest of my products tomorrow?','Guide','The supplier guide says progress is saved between sessions.','Yes, you can pause now and pick up the remaining products tomorrow. Your progress is saved.','https://www.phantm.com/technology/supplier-data']]
+$('before').textContent='Could you share the product code (SKU) and the name of the step still marked as pending? If there’s a message on that step, please include its wording without any personal details.'
+$('after').textContent=data[0][4]
+let current=0,records={},edits={}
+function panel(id){
+ for(const el of document.querySelectorAll('section'))el.hidden=el.id!==id
+ for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',b.dataset.panel===id);b.setAttribute('aria-pressed',b.dataset.panel===id)}
+ if(id==='signals')report()
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>panel(b.dataset.panel))
+function show(i){
+ current=i
+ const [title,message,route,facts,draft,url]=data[i]
+ $('ticketId').textContent='Ticket 00'+(i+1)
+ $('message').textContent=message;$('route').textContent=route;$('facts').textContent=facts
+ $('source').href=url||article;$('reply').value=edits[i]??draft
+ $('approve').disabled=!$('reply').value.trim()
+ $('approve').textContent=route==='Escalate'?'Log escalation':'Approve draft'
+ $('compare').hidden=i!==0
+ $('status').textContent=records[i]?records[i].decision+' · Saved in this tab':''
+ Array.from($('cases').children).forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',i===j)})
+}
+data.forEach((row,i)=>{let b=document.createElement('button');b.textContent=row[0];b.onclick=()=>show(i);$('cases').append(b)})
+$('compare').onclick=()=>panel('story')
+$('try').onclick=()=>{show(0);panel('desk')}
+$('reply').oninput=()=>{edits[current]=$('reply').value;$('approve').disabled=!edits[current].trim();$('status').textContent='Unsaved changes'}
+$('restore').onclick=()=>{$('reply').value=data[current][4];$('reply').oninput()}
+function decide(reject){
+ const text=$('reply').value
+ const decision=reject?'Rejected':data[current][2]==='Escalate'?'Escalated':text===data[current][4]?'Approved':'Corrected'
+ records[current]={text,decision};show(current)
+ $('status').textContent=decision+' · See Product signals for your review history.'
+}
+$('approve').onclick=()=>decide(false);$('reject').onclick=()=>decide(true)
+function report(){
+ const rows=Object.entries(records)
+ $('metrics').replaceChildren();$('history').replaceChildren()
+ for(const name of ['Reviewed','Approved','Corrected','Rejected','Escalated']){
+ let box=document.createElement('div'),n=document.createElement('b')
+ n.textContent=rows.filter(([,r])=>name==='Reviewed'||r.decision===name).length
+ box.append(n,name);$('metrics').append(box)}
+ $('pattern').textContent=records[1]&&records[3]?'Two suppliers report an absent layer. Phantm has already documented this issue. Check whether suppliers can find the option, then test a packing example and track repeat contacts. The root cause is unconfirmed.':'Review Direct packing and No secondary layer to see how related tickets can inform a product recommendation.'
+ for(const [i,r] of rows){
+ const d=document.createElement('details'),s=document.createElement('summary')
+ s.textContent=data[i][0]+' · '+r.decision;d.append(s)
+ for(const line of ['Original draft',data[i][4],'Reviewed text',r.text]){let p=document.createElement('p');p.textContent=line;d.append(p)}
+ $('history').append(d)}
+}
+$('reset').onclick=()=>{records={};edits={};show(0);report()}
+show(0)
+</script></body></html>
